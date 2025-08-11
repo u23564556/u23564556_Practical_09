@@ -1,0 +1,27 @@
+﻿@model u23564556_Practical_09.Models.insertViewModel
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-info">@ViewBag.Message</div>
+}
+
+@using (Html.BeginForm("DoInsert", "Home", FormMethod.Post))
+{
+    <label>Name</label>
+    <br />
+    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+
+    <label>Club</label>
+    <br />
+    @Html.DropDownListFor(m => m.SelectedClubID, Model.Clubs, "-- Select Club --", new { @class = "form-control" })
+
+    <label>Age</label>
+    <br />
+    @Html.TextBoxFor(m => m.Age, new { @class = "form-control", type = "number" })
+
+    <label>Membership Fee</label>
+    <br />
+    @Html.TextBoxFor(m => m.MFees, new { @class = "form-control", type = "number", step = "0.01" })
+
+    <button type="submit">Add</button>
+}

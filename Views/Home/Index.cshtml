@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="jumbotron">
+    @if (!String.IsNullOrEmpty(ViewBag.Message))
+    {
+        <strong>@ViewBag.Message</strong>
+    }
+    else
+    {
+        <h1>Store Member names in the Club database</h1>
+        <p class="lead">Why? cos it's probably a good idea.</p>
+    }
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <h2>Insert</h2>
+        <p>
+            Click to add a new member into the DB.
+        </p>
+        <p>@Html.ActionLink("Add Member", "Insert", "Home", new { area = "" }, new { @class = "btn btn-primary" })</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Update</h2>
+        <p>
+            Click to update an existing member's records.
+        </p>
+        <p>@Html.ActionLink("Update", "Update", "Home", new { area = "" }, new { @class = "btn btn-warning" })</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Delete</h2>
+        <p>
+            Click to delete a member from the database.
+        </p>
+        <p>@Html.ActionLink("Delete", "Delete", "Home", new { area = "" }, new { @class = "btn btn-danger" })</p>
+    </div>
+</div>
